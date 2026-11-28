@@ -1,14 +1,14 @@
 # 熔岩巨像 · 下载页
 
-这是「熔岩巨像 v1.5」的静态下载页，托管在 GitHub Pages 上，纯 HTML/CSS/JS，没有数据库也没有 PHP。
+这是「熔岩巨像 v2.0」的静态下载页，托管在 GitHub Pages 上，纯 HTML/CSS/JS，没有数据库也没有 PHP。
 
 - 页面入口：`index.html`（单文件，黑金风格，无外部依赖）
 - 下载文件：
-  - `downloads/lava-colossus_v1.5.exe`（2.6 MB，游戏本体，双击即玩）
-  - `downloads/lava-colossus_v1.5_source.zip`（3.5 MB，源码包，含 boss.cpp 与 raylib）
+  - `downloads/lava-colossus_v2.0.exe`（2.6 MB，游戏本体，双击即玩）
+  - `downloads/lava-colossus_v2.0_source.zip`（3.5 MB，源码包，含 boss.cpp 与 raylib）
 - 校验值：
-  - exe：`9b3f5ea9e514959777c87fd2019341bcf0a2972663bf9a5ed1d5b557a6dacd8f`
-  - 源码包：`c063fa4e5d420eec5490f1c66a10c07957a18e8ecc000b396f9e815ef63b54ac`
+  - exe：`0631f7829acdb25f23abf6a261043a234cb91d95fba1309059df8a8af45b498f`
+  - 源码包：`b835f9271fc3d2cb7a9d3439e52a9385306b723d6c06fa8047c2350a18dd4600`
 
 ## 关于这个包
 

@@ -126,6 +126,7 @@
     <div class="brand"><span class="sig">像</span><span>LAVA COLOSSUS</span></div>
     <nav>
       <a href="#features">特色</a>
+      <a href="#world">世界</a>
       <a href="#story">剧情</a>
       <a href="#keys">操作</a>
       <a href="#reqs">配置</a>
@@ -136,15 +137,15 @@
   <!-- ===== 视图：首屏 ===== -->
   <div class="hero">
     <div>
-      <span class="tag">纯 C++ · raylib 5.5 · 无引擎</span>
+      <span class="tag">纯 C++ · raylib 5.5 · 开放世界 · 无引擎</span>
       <h1>熔岩巨像</h1>
       <p class="lead">
         一个用 <b>C++ 手写渲染循环</b> 做出来的第三人称动作游戏。没有 Unity，没有 Unreal，
-        渲染、碰撞、动画、音效全是代码算的。v1.5 起有了主线：花果山打石猴、南天门退天兵、
-        火焰山斗巨像，中间还能捡宝物改数值。
+        渲染、碰撞、动画、音效全是代码算的。v2.0 是一张 <b>480×480 米</b> 的大地图：
+        自己跑、自己找、打赢了升级加点、捡法宝、拼线索、按图导航，最后去火焰山斗巨像。
       </p>
       <div class="actions">
-        <a class="btn" href="downloads/lava-colossus_v1.5.exe" download>下载游戏 v1.5 · 2.6 MB，双击即玩</a>
+        <a class="btn" href="downloads/lava-colossus_v2.0.exe" download>下载游戏 v2.0 · 2.6 MB，双击即玩</a>
         <a class="btn ghost" href="#keys">先看操作</a>
       </div>
       <div class="meta">
@@ -154,64 +155,88 @@
       </div>
     </div>
     <figure class="shot">
-      <img src="images/chapter1.jpg" alt="第一章 花果山 战斗画面">
-      <figcaption>第一章实机 · 金甲主角 vs 守山石猴</figcaption>
+      <img src="images/world.jpg" alt="开放世界 花果山实机">
+      <figcaption>开放世界实机 · 花果山山门，左上等级经验、右上小地图</figcaption>
     </figure>
   </div>
 
   <!-- ===== 视图：特色 ===== -->
   <section id="features">
-    <h2>这一版做了什么<em>v1.5 · 剧情模式 · 自签名</em></h2>
+    <h2>这一版做了什么<em>v2.0 · 开放世界 · 自签名</em></h2>
     <div class="grid">
       <div class="card">
-        <h3>模型</h3>
-        <p>主角金甲、虎皮战裙、红披风、金箍棒；Boss 由石柱腿、巨石肩、骨刺、发光眼、胸口熔岩裂拼成，不再是几个小方块。</p>
+        <h3>大地图</h3>
+        <p>480×480 米，开局一次性生成、一次性全部绘制，没有流式加载，跑多远都不会看到“还没长出来的地形”。外圈一圈高山挡住视线，远景一直铺到天边。</p>
       </div>
       <div class="card">
-        <h3>贴图</h3>
-        <p>运行时机生成石/铁/布三种噪声贴图，每个立方体按六个面做明暗；地面改成 6 米一块的贴图格子，不再被拉成一整片。</p>
+        <h3>五个山头</h3>
+        <p>花果山、黑风岭、流沙河、白虎岭、火焰山。各有牌坊地标和地面颜色：草地、黑石、沙岸、白骨岭、熔岩红土，走进去能明显感觉到换了地方。</p>
+      </div>
+      <div class="card">
+        <h3>等级与加点</h3>
+        <p>每只妖都给经验，精英给得多；升级得 3 点，按 C 打开属性面板，1/2/3 加攻击 / 生命上限 / 体力上限，加完立刻生效，不是摆设。</p>
+      </div>
+      <div class="card">
+        <h3>法宝</h3>
+        <p>6 件：蟠桃、金箍、定海珠、火眼、芭蕉扇、锦襕袈裟。精英死后在原地掉一颗发光的法宝，走上去自动捡，效果直接改数值（暴击、减伤都有）。</p>
+      </div>
+      <div class="card">
+        <h3>线索与古图</h3>
+        <p>三个山头的首领各守一块古图残片。捡到就点亮地名；按 M 打开山海古图，地形墨点、已发现地名、自己的位置朝向全在上面。</p>
+      </div>
+      <div class="card">
+        <h3>导航</h3>
+        <p>按 N 换目标，屏幕上方一根金色箭头指方向、报距离，右下小地图始终标着导航点。不用记路，跟着箭头走就行。</p>
+      </div>
+      <div class="card">
+        <h3>技能</h3>
+        <p>2 级解锁棍风（Q，扇形 5.4 米）、5 级解锁筋斗云（E，前冲 11 米带短无敌）。不是按键就没反应的那种，伤害按攻击倍率算。</p>
       </div>
       <div class="card">
         <h3>战斗</h3>
-        <p>三连轻击 30 / 40 / 55，重击 85 耗体力 45，Shift 闪避带无敌帧，Tab 锁定。Boss 会砸地、冲锋、甩火球，半血进二阶段加速度和冲击波；血量调成 560，你能在挨五六下之前把它打下去。</p>
-      </div>
-      <div class="card">
-        <h3>镜头</h3>
-        <p>第三人称追尾，F1 一键切第一人称；无边框铺满屏幕，不改系统分辨率，退出后桌面和其他窗口不会乱。</p>
-      </div>
-      <div class="card">
-        <h3>输入法</h3>
-        <p>进游戏时如果是中文输入法会自动切成英文，中途被别人切回中文会被压回去，退出时按进来时的状态还原。</p>
-      </div>
-      <div class="card">
-        <h3>碰撞</h3>
-        <p>Boss 是实体：撞不进去，会停在半步外抡拳；四角断柱和大块碎石也能挡人，从柱子中间穿过去的日子结束了。Boss 冲锋撞到你会立刻收招。</p>
-      </div>
-      <div class="card">
-        <h3>音效</h3>
-        <p>挥棒、命中、重击、砸地、闪避、火球、二阶段怒吼，全部是启动时算出来的波形，不加载任何音频文件；跟着攻击节拍放。</p>
-      </div>
-      <div class="card">
-        <h3>受击与倒地</h3>
-        <p>砍中 Boss 会后退半步、上身后仰、迸出火花；打死它之后先看它整个往前砸倒，再冒出“巨像 倒下”。你被砍死也会躺下。</p>
+        <p>三连轻击 30 / 40 / 55，重击 95 耗体力，Shift 闪避带无敌帧。巨像 640 血，会砸地、冲锋，半血进二阶段放冲击波。</p>
       </div>
       <div class="card">
         <h3>剧情</h3>
-        <p>三章主线：花果山 → 南天门 → 火焰山。每章之间有过场字幕（空格继续），打完落脚点会给你挑宝物，结局有收尾。</p>
+        <p>七段主线，每段都有前置：清山门 → 打首领拿线索 → 三块拼齐 → 白虎岭取珠 → 火焰山 → 终章。开放世界开头有“五行山下的约定”过场。</p>
       </div>
       <div class="card">
-        <h3>小怪</h3>
-        <p>第一章四只守山石猴，挥木棒、跑得快；第二章四个持枪天兵，盔甲更厚、伤害更高，头顶有血条。全清就过关拿宝物。</p>
+        <h3>模型与贴图</h3>
+        <p>主角金甲、虎皮裙、红披风、金箍棒；巨像是石柱腿、巨石肩、骨刺、发光眼、胸口熔岩裂。石/铁/布/地四种贴图都是运行时算出来的。</p>
       </div>
       <div class="card">
-        <h3>宝物</h3>
-        <p>蟠桃 +50 生命并回满、定海珠 +30 体力上限、金箍 +20% 攻击、火眼 +30% 攻击，一路累加，最后打巨像时是真有明显区别。</p>
+        <h3>音效</h3>
+        <p>挥棒、命中、重击、砸地、闪避、火球、怒吼，全是启动时算的波形，不加载音频文件。</p>
       </div>
       <div class="card">
         <h3>界面</h3>
-        <p>开始界面：剧情模式 / 自由对战 / 操作说明 / 退出；打输了 R 重打这一章，ESC 回标题。鼠标不锁死在中间。</p>
+        <p>开始界面第一项就是开放世界，原来的三章剧情模式、自由对战都还在；探索里 P 暂停、ESC 回标题、死了 R 原地重来。</p>
       </div>
     </div>
+  </section>
+
+  <!-- ===== 视图：开放世界 ===== -->
+  <section id="world">
+    <h2>开放世界<em>自己跑、自己找</em></h2>
+    <div class="storygrid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <figure class="shot" style="margin:0">
+        <img src="images/intro.jpg" alt="开放世界序章">
+        <figcaption>序章 · 五行山下的约定（三块古图残片）</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/char.jpg" alt="属性面板">
+        <figcaption>属性面板 · 加点与法宝一览</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/map.jpg" alt="山海古图">
+        <figcaption>山海古图 · 已点亮的山头与导航</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/boss.jpg" alt="火焰山 熔岩巨像">
+        <figcaption>火焰山 · 巨像本体，半血进二阶段</figcaption>
+      </figure>
+    </div>
+    <p class="note">地图是固定种子生成的：同一个版本，每个人进游戏地形都一样，方便记路、也方便互相说“黑风岭往西那个断崖”。</p>
   </section>
 
   <!-- ===== 视图：操作 ===== -->
@@ -226,13 +251,24 @@
       <div class="row"><span class="k">F1</span><span class="v">第一 / 第三人称切换</span></div>
       <div class="row"><span class="k">空格</span><span class="v">推进剧情；打完小怪时空格收拾战利品</span></div>
       <div class="row"><span class="k">1 / 2</span><span class="v">选宝物：按数字，或者直接点卡片</span></div>
+      <div class="row"><span class="k">Q / E</span><span class="v">棍风（2 级解锁）/ 筋斗云（5 级解锁）</span></div>
+      <div class="row"><span class="k">M / C / N</span><span class="v">山海古图 / 属性加点 / 换导航目标</span></div>
       <div class="row"><span class="k">P / ESC</span><span class="v">暂停；打输了按 R 重打这一章</span></div>
     </div>
   </section>
 
   <!-- ===== 视图：剧情 ===== -->
   <section id="story">
-    <h2>三章剧情</h2>
+    <h2>七段主线</h2>
+    <div class="keys">
+      <div class="row"><span class="k">序章</span><span class="v">石猴出世 · 清掉花果山山门 4 只石猴</span></div>
+      <div class="row"><span class="k">第一章</span><span class="v">山门 · 击败守山石猴王，得线索一</span></div>
+      <div class="row"><span class="k">第二章</span><span class="v">黑风岭 · 击败狼妖，得线索二</span></div>
+      <div class="row"><span class="k">第三章</span><span class="v">流沙河 · 击败水怪，得线索三，古图成形</span></div>
+      <div class="row"><span class="k">第四章</span><span class="v">白虎岭 · 击败白骨精，取定海珠</span></div>
+      <div class="row"><span class="k">第五章</span><span class="v">火焰山 · 击败熔岩巨像</span></div>
+      <div class="row"><span class="k">终章</span><span class="v">定海神针 · 巨像掉出神针与锦襕袈裟</span></div>
+    </div>
     <div class="storygrid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       <figure class="shot" style="margin:0">
         <img src="images/chapter2.jpg" alt="第二章 南天门 天兵">
@@ -274,41 +310,50 @@
   <!-- ===== 视图：下载 ===== -->
   <section id="download">
     <h2>下载</h2>
+    <p class="note">v2.0 是开放世界版；想先玩传统三章 Boss 战，开始界面第二项就是剧情模式，同一个 exe 里都有。</p>
     <div class="actions">
-      <a class="btn" href="downloads/lava-colossus_v1.5.exe" download>下载游戏 v1.5 · 2.6 MB，双击即玩</a>
-      <a class="btn ghost" href="downloads/lava-colossus_v1.5_source.zip" download>下载源码包 · 3.5 MB</a>
+      <a class="btn" href="downloads/lava-colossus_v2.0.exe" download>下载游戏 v2.0 · 2.6 MB，双击即玩</a>
+      <a class="btn ghost" href="downloads/lava-colossus_v2.0_source.zip" download>下载源码包 · 3.5 MB</a>
     </div>
     <p class="note">
-      <b>不用解压、不用装运行库、不用编译。</b>下载 <code>lava-colossus_v1.5.exe</code>（2.6 MB，静态链接、无附带 DLL），
+      <b>不用解压、不用装运行库、不用编译。</b>下载 <code>lava-colossus_v2.0.exe</code>（2.6 MB，静态链接、无附带 DLL），
       放在任意文件夹双击就进开始界面。<br>
-      源码包 <code>lava-colossus_v1.5_source.zip</code> 是给想改代码的人：<code>boss.cpp</code> 全部源码、<code>build.bat</code>、
+      源码包 <code>lava-colossus_v2.0_source.zip</code> 是给想改代码的人：<code>boss.cpp</code> 全部源码、<code>build.bat</code>、
       raylib 头文件与库、编译说明；源码是跨平台写法，Linux 下也能自己编。<br>
       <br>
       <b>SHA-256（对不上就别运行）</b><br>
-      <code>lava-colossus_v1.5.exe</code><br>
-      9b3f5ea9e514959777c87fd2019341bcf0a2972663bf9a5ed1d5b557a6dacd8f<br>
-      <code>lava-colossus_v1.5_source.zip</code><br>
-      c063fa4e5d420eec5490f1c66a10c07957a18e8ecc000b396f9e815ef63b54ac
+      <code>lava-colossus_v2.0.exe</code><br>
+      0631f7829acdb25f23abf6a261043a234cb91d95fba1309059df8a8af45b498f<br>
+      <code>lava-colossus_v2.0_source.zip</code><br>
+      b835f9271fc3d2cb7a9d3439e52a9385306b723d6c06fa8047c2350a18dd4600
     </p>
   </section>
 
-  <section>
-    <figure class="shot">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QtXXbOA75optpqx83vocS7rVnJe" alt="熔岩巨像开始界面">
-      <figcaption>第三章 · 熔岩巨像本体</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <figure class="shot">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YoXRbPRFUoegHrxNVV3cszzNntf" alt="熔岩巨像倒地瞬间">
-      <figcaption>过场剧情 · 空格继续</figcaption>
-    </figure>
+  <section id="shots">
+    <h2>实机截图</h2>
+    <div class="storygrid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <figure class="shot" style="margin:0">
+        <img src="images/chapter1.jpg" alt="剧情模式 花果山">
+        <figcaption>剧情模式 · 花果山山门</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/chapter2.jpg" alt="剧情模式 南天门">
+        <figcaption>剧情模式 · 南天门天兵</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/story.jpg" alt="过场剧情">
+        <figcaption>过场剧情 · 空格继续</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/loot.jpg" alt="选宝">
+        <figcaption>选宝 · 蟠桃 / 金箍</figcaption>
+      </figure>
+    </div>
   </section>
 
   <footer>
-    <span>熔岩巨像 · C++ / raylib 5.5 · 三章剧情 · 双阶段 Boss</span>
-    <span id="ver">v1.5 · 2026-11-28</span>
+    <span>熔岩巨像 · C++ / raylib 5.5 · 480×480 大地图 · 七段主线</span>
+    <span id="ver">v2.0 · 2026-11-28</span>
   </footer>
 </div>
 </body>
