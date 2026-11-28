@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>熔岩巨像 v1.4 · 下载</title>
-<meta name="description" content="熔岩巨像 v1.4 下载页：纯 C++ + raylib 手写的第三人称 Boss 战，Windows 64 位免安装。公开页只提供 TR1 加密包，解密工具与主密钥私下发放。">
+<meta name="description" content="熔岩巨像 v1.4 下载页：纯 C++ + raylib 手写的第三人称 Boss 战，Windows 64 位免安装，下载单个 exe 双击即玩；另附源码包。">
 <style>
 :root{
   --ink:#101828;
@@ -230,7 +230,7 @@ details p{margin:0 0 14px;color:var(--muted);font-size:12px}
             <div class="kv"><span>可用平台</span><b id="platform-count">3 个</b></div>
             <div class="download-mini">
               <span class="mini-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8"/></svg></span>
-              <div><b>选一个平台开始</b><span>只放密文，工具与密钥私下发</span></div>
+              <div><b>选一个平台开始</b><span>单个 exe，双击直接开打</span></div>
               <span class="mini-arrow">→</span>
             </div>
           </div>
@@ -240,8 +240,8 @@ details p{margin:0 0 14px;color:var(--muted);font-size:12px}
 
     <section class="section" id="download">
       <div class="section-head">
-        <div><span class="kicker">DOWNLOAD</span><h2>Windows 64 位，一个包。</h2></div>
-        <p>下载下来是 <b>TR1 加密包</b>：里面只有密文和一份说明，<b>不含解密工具</b>。解密工具和主密钥都由发布者单独发，公开页面一律不放。</p>
+        <div><span class="kicker">DOWNLOAD</span><h2>Windows 64 位，一个 exe。</h2></div>
+        <p>主下载是 <b>单文件游戏本体</b>（静态链接，不依赖任何 DLL）：解压都不用，下载完双击就玩。想自己编译或改代码就下第二个源码包。</p>
       </div>
       <div class="download-grid" id="download-grid"></div>
     </section>
@@ -270,7 +270,7 @@ details p{margin:0 0 14px;color:var(--muted);font-size:12px}
     <section class="section" id="checksum">
       <div class="section-head">
         <div><span class="kicker">VERIFY</span><h2>下载完，核对哈希。</h2></div>
-        <p>TR1 本身没有认证标签，所以这里给的是加密包的 SHA-256：对不上就别解包，直接重新下。</p>
+        <p>下面两个文件的 SHA-256 都列出来了：对不上就别运行，直接重新下。</p>
       </div>
       <div class="check-panel" id="check-panel"></div>
     </section>
@@ -281,36 +281,37 @@ details p{margin:0 0 14px;color:var(--muted);font-size:12px}
         <p>不用装 Python，不用装引擎，也不用注册账号。</p>
       </div>
       <div class="steps">
-        <div class="step"><span class="step-num">01</span><h3>下载加密包</h3><p>把 <code>lava-colossus_v1.4_encrypted.zip</code> 存到本地并解压，得到 <code>.tr1</code> 密文。</p></div>
-        <div class="step"><span class="step-num">02</span><h3>私下拿工具和密钥</h3><p>向发布者要 <code>tr1_file.exe</code> 和主密钥（单独发，不在本页）。</p></div>
-        <div class="step"><span class="step-num">03</span><h3>双击解密再解压</h3><p>解出来的是 <code>熔岩巨像_v1.4.zip</code>，正常解压即可。</p></div>
-        <div class="step"><span class="step-num">04</span><h3>双击开打</h3><p>运行 <code>熔岩巨像.exe</code>：WASD 移动，鼠标视角，左键连击，右键重击，Shift 闪避。</p></div>
+        <div class="step"><span class="step-num">01</span><h3>下载</h3><p>点“下载游戏本体”，把 <code>lava-colossus_v1.4.exe</code> 存到任意文件夹。</p></div>
+        <div class="step"><span class="step-num">02</span><h3>双击</h3><p>双击它，直接进开始界面。不用解压、不用装运行库、不用编译。</p></div>
+        <div class="step"><span class="step-num">03</span><h3>开局</h3><p>三个按钮：开始战斗 / 操作说明 / 退出。WASD 移动，鼠标视角，左键连击，右键重击，Shift 闪避。</p></div>
+        <div class="step"><span class="step-num">04</span><h3>再来一局</h3><p>打输了按 R 重开，赢了也一样。F1 切换视角，P 暂停，TAB 锁定巨像。</p></div>
       </div>
       <div class="split" style="margin-top:14px">
         <div class="note">
           <h3>Windows 提示“未知发布者”？</h3>
-          <p>exe 带的是自签名证书（CN=Lava Colossus Studio），没有走商业 CA，所以系统会标成未知发布者，点 <code>更多信息</code> → <code>仍要运行</code> 即可。哈希对不上就别运行。</p>
+          <p>exe 带的是自签名证书（CN=Lava Colossus Studio），没走商业 CA，所以系统标成未知发布者：点 <code>更多信息</code> → <code>仍要运行</code> 就能进游戏。首次运行若被 SmartScreen 拦截，先对一下页面上的 SHA-256，对得上再放行。</p>
         </div>
         <div class="faq">
           <details open>
-            <summary>为什么下载下来是个 .tr1 而不是安装包？</summary>
-            <p>游戏包用 TR1 加密过，密文是十六进制文本，必须先解密再解压。公开页只放密文，没有主密钥就解不开。</p>
+            <summary>需要装什么运行库吗？</summary>
+            <p>不需要。exe 是静态链接的（raylib 的 OpenGL 依赖全在系统里），没有附带 DLL，也不用 .NET 或 VC++ 运行库。Windows 10 / 11 64 位直接跑。</p>
           </details>
           <details>
-            <summary>为什么页面不放解密工具？</summary>
-            <p>工具和密钥都走私下渠道。公开页只留密文，被顺手打包转走的只是一串打不开的字符。</p>
+            <summary>为什么文件才 2.6 MB？</summary>
+            <p>因为没用引擎。渲染、碰撞、动画、音效全是自己写的代码，音效是启动时用公式合成 WAV，所以不用带几百 MB 的素材和引擎运行时。</p>
           </details>
+          
           <details>
             <summary>主密钥去哪拿？</summary>
             <p>单独发，不在这个页面上。拿不到就问发布者要，别到处找“破解版”——算法公开，但没有那串密钥就解不出来。</p>
           </details>
           <details>
-            <summary>拿不到工具 / 解密失败？</summary>
-            <p>工具和密钥都要单独向发布者索取。解密失败通常是主密钥贴错了（多一个空格也算），或者 .tr1 还压在压缩包里没解出来。</p>
+            <summary>打不开 / 报缺少 dll？</summary>
+            <p>正常不会出现。如果双击闪一下就没了，先对 SHA-256；对得上还这样，多半是显卡驱动太老（需要 OpenGL 3.3，2013 年以后的驱动都支持）。</p>
           </details>
           <details>
             <summary>支持别的系统吗？</summary>
-            <p>目前只发 Windows 64 位。源码在包里（<code>boss.cpp</code> + raylib 头文件），Linux 上按编译说明也能自己编。</p>
+            <p>目前只发 Windows 64 位。想上 Linux / macOS 就下源码包：<code>boss.cpp</code> 是跨平台写的，配 raylib 编一遍就行。</p>
           </details>
         </div>
       </div>
@@ -350,12 +351,14 @@ const CONFIG = {
   product: "熔岩巨像",
   version: "1.4",
   releaseDate: "2026-11-28",
-  tagline: "纯 C++ 手写渲染的一对一 Boss 战：熔岩巨像会砸地、冲锋、甩火球，半血进二阶段。不装引擎、不留后台，一个 exe 双击就开打。",
+  tagline: "纯 C++ 手写渲染的一对一 Boss 战：熔岩巨像会砸地、冲锋、甩火球，半血进二阶段。不装引擎、不留后台，下载完双击就开打。",
   downloads: [
-    { platform: "Windows", arch: "x64", note: "TR1 加密包（仅密文，工具另发）", file: "downloads/lava-colossus_v1.4_encrypted.zip", size: "4.0 MB", primary: true }
+    { platform: "Windows", arch: "x64", note: "游戏本体，双击即玩", file: "downloads/lava-colossus_v1.4.exe", size: "2.6 MB", primary: true },
+    { platform: "Windows", arch: "x64", note: "源码包（自己编译/改代码）", file: "downloads/lava-colossus_v1.4_source.zip", size: "3.5 MB", primary: false }
   ],
   checksums: [
-    { name: "lava-colossus_v1.4_encrypted.zip", hash: "629d90a1deaa3c8b2b6d11bb4d15c9c6294b2f62b1bdd375c05a67017bb89fc3" }
+    { name: "lava-colossus_v1.4.exe", hash: "5dc486fc07eb1bb00cfcbc7b85352f7fbb2e8511e081b8386f595a04d917bb09" },
+    { name: "lava-colossus_v1.4_source.zip", hash: "478ae558e5d3e6bfa4e1a2c4b06204a30166223e60d01ab7b575cc237b17b863" }
   ]
 };
 /* ===== 下面不用改 ===== */
